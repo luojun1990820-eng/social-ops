@@ -1,0 +1,3 @@
+spend-log.json
+*.csv
+__pycache__/
