@@ -60,7 +60,9 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True)
     ap.add_argument("--product", default="the product")
-    ap.add_argument("--platforms", default="x,reddit,shorts")
+    ap.add_argument("--platforms", default="x,reddit")
+    ap.add_argument("--video", action="store_true",
+                    help="allow video platforms (shorts/tiktok/youtube). Off by default: text first.")
     ap.add_argument("--out")
     ap.add_argument("--csv")
     args = ap.parse_args()
@@ -77,7 +79,26 @@ def main() -> int:
         by_pillar[bucket(it["title"])].append(it)
 
     platforms = [p.strip() for p in args.platforms.split(",") if p.strip()]
+    video_platforms = {"shorts", "tiktok", "youtube", "reels", "instagram"}
+    if not args.video:
+        platforms = [p for p in platforms if p not in video_platforms]
+        if not platforms:
+            platforms = ["x", "reddit"]
     today = date.today().isoformat()
+
+    def fmt_for(pillar_key: str, platform: str) -> str:
+        if platform in ("shorts", "tiktok", "youtube", "reels"):
+            return "9:16 video (opt-in)"
+        if platform == "x":
+            return "thread" if pillar_key in ("tutorial", "news") else "post"
+        if platform == "reddit":
+            return "answer" if pillar_key == "tutorial" else "post"
+        if platform == "linkedin":
+            return "post + 1 still image"
+        return "post"
+
+    def asset_for(format_: str) -> str:
+        return "none (text only)" if "video" not in format_ else "video — opt-in"
 
     lines = [
         f"# Social plan draft — {args.product} ({today})",
@@ -113,19 +134,20 @@ def main() -> int:
             "week": week,
             "pillar": PILLARS[key][0],
             "platform": platforms[(i - 1) % len(platforms)],
+            "format": fmt_for(key, platforms[(i - 1) % len(platforms)]),
             "evidence": item["title"] if item else "",
             "score": item["score"] if item else "",
             "hook_to_edit": item["title"] if item else "WRITE ONE — no evidence found",
-            "asset": "",
+            "asset": asset_for(fmt_for(key, platforms[(i - 1) % len(platforms)])),
             "metric": "saves" if key in ("tutorial", "demo") else "replies",
         })
 
     lines += ["## Four-week skeleton", "",
-              "| # | wk | pillar | platform | evidence | hook to edit | asset | metric |",
-              "|---:|---:|---|---|---|---|---|---|"]
+              "| # | wk | pillar | platform | format | evidence | hook to edit | asset | metric |",
+              "|---:|---:|---|---|---|---|---|---|---|"]
     for c in calendar:
-        lines.append(f"| {c['post']} | {c['week']} | {c['pillar']} | {c['platform']} | "
-                     f"{c['score']} | {c['hook_to_edit'][:70]} | _(fill)_ | {c['metric']} |")
+        lines.append(f"| {c['post']} | {c['week']} | {c['pillar']} | {c['platform']} | {c['format']} | "
+                     f"{c['score']} | {c['hook_to_edit'][:60]} | {c['asset']} | {c['metric']} |")
     lines += [
         "",
         "## Before publishing",
@@ -133,7 +155,8 @@ def main() -> int:
         "1. Rewrite every hook so a competitor could not post it unchanged.",
         "2. At most 2 of the 12 carry a link; the rest point at the bio.",
         "3. One post must show a case the product misses, with the cause.",
-        "4. Fill the asset column, or move the post to next cycle.",
+        "4. Text first: a post ships as text, or text plus one still image. "
+        "Anything that needs a screencast moves to the next cycle.",
         "",
         "## Falsifier",
         "",

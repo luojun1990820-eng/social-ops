@@ -17,6 +17,9 @@ research (free)  →  pillars  →  12 posts  →  asset list  →  measurement
   last30days                              one failure post per cycle
 ```
 
+Text first. A cycle ships as threads, text posts, answers, polls and the occasional
+still image; **video is opt-in** (`--video`) and never blocks a cycle.
+
 | Mode | Ask | Output |
 |---|---|---|
 | Plan | "做四周社媒" / "what do I post this month" | Pillars, 12 posts, assets, metrics |
@@ -50,9 +53,9 @@ $sk = "$env:USERPROFILE\.dsh\skills\social-ops\scripts"
 # 1. research — free, writes the raw brief
 .\scripts\run_research.ps1 -Topic "background remover"
 
-# 2. plan — pillars, hooks, calendar
-& $py "$sk\build_plan.py" --raw "$env:USERPROFILE\Documents\Last30Days\background-remover-raw-2026-12-08.md" `
-      --product acme --platforms x,reddit,shorts --csv calendar.csv
+# 2. plan — pillars, hooks, calendar (text first; add --video only when you mean it)
+& $py "$sk\build_plan.py" --raw "$env:USERPROFILE\Documents\Last30Days\bgproof-w1-raw-2026-12-08.md" `
+      --product acme --platforms x,reddit --csv calendar.csv
 
 # 3. cost gate — before any paid call
 & $py "$sk\cost_gate.py" cycle.json
@@ -83,12 +86,14 @@ Gates: **cycle 40**, **per call 30**, **hard ceiling 100**. A normal cycle costs
 
 ## Rules that override everything
 
-1. Ten posts, at most two carry a link.
-2. If a competitor could post the hook unchanged, rewrite it.
-3. One post per cycle shows a case the product misses, with the cause.
-4. No claim the build cannot show.
-5. One asset per post — if the asset does not exist, the post moves to next cycle.
-6. State the falsifier before publishing.
+1. Text first: a post ships as text, or text plus one still image. Video is an opt-in
+   upgrade for a later cycle, never a prerequisite.
+2. Ten posts, at most two carry a link.
+3. If a competitor could post the hook unchanged, rewrite it.
+4. One post per cycle shows a case the product misses, with the cause.
+5. No claim the build cannot show.
+6. One asset per post; a still image counts, a screencast does not count until it exists.
+7. State the falsifier before publishing.
 
 ## Coverage limits
 

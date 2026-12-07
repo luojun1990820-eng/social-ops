@@ -41,8 +41,13 @@ if ($DryRun) {
 }
 
 # Never pipe engine output into Select-Object: closing the pipe kills the run.
+# The engine writes progress to stderr; with ErrorActionPreference=Stop PowerShell
+# turns that into a terminating NativeCommandError, so relax it for this call and
+# judge the run by $LASTEXITCODE.
+$ErrorActionPreference = 'Continue'
 & $python $engine $Topic --emit=compact 2>$null | Set-Content -Path $outFile -Encoding utf8
 $code = $LASTEXITCODE
+$ErrorActionPreference = 'Stop'
 
 if ($code -ne 0) { throw "engine exited with $code" }
 if (-not (Test-Path $outFile)) { throw "engine reported success but wrote no file" }

@@ -97,27 +97,33 @@ post yet.
 
 ## Rules that override everything
 
-1. **Value first.** Ten posts, at most two carry a site link. Links live in the
+1. **Text first.** Default formats are threads, text posts, answers, single-image
+   posts and polls. A cycle must be publishable with **zero video**. Video is an
+   upgrade for a later cycle, never a prerequisite: if a post cannot ship as
+   text or text + one still image, it moves out of this cycle.
+2. **Value first.** Ten posts, at most two carry a site link. Links live in the
    bio or a pinned reply.
-2. **Never repeat the category's own pitch.** If the plan's hook could be posted
+3. **Never repeat the category's own pitch.** If the plan's hook could be posted
    by a competitor unchanged, rewrite it.
-3. **Publish a failure.** At least one post per cycle shows a case the product
+4. **Publish a failure.** At least one post per cycle shows a case the product
    misses, with the cause. This is the credibility asset; do not delete it when
    someone asks about it.
-4. **No claim the build cannot show.** No perfect edges, no 100% accuracy, no
+5. **No claim the build cannot show.** No perfect edges, no 100% accuracy, no
    lossless, no video, no SVG. Check `EVAL-*.md` before claiming quality.
-5. **One asset per post.** If a post needs a video that does not exist, it moves
-   to the next cycle's asset list, not to this week.
-6. **Falsifier per cycle.** State in advance what would make the plan wrong.
+6. **One asset per post.** A still image counts as an asset; "a 20-second
+   screencast" does not count until it exists. Without its asset, a post moves
+   to next cycle.
+7. **Falsifier per cycle.** State in advance what would make the plan wrong.
 
 ## Platform notes
 
 | Platform | Fits | Format | Trap |
 |---|---|---|---|
-| X | tutorial, industry take | thread ≤5, conclusion first | link in the last reply, not the body |
-| Reddit | tutorial, failure cases | answer first, tool in a comment or absent | self-promo rules differ per sub; read them |
-| TikTok / Shorts | demo, tutorial | 9:16, result in the first 2 s, captions on | no logo intro, no "hey guys" |
-| LinkedIn | e-commerce sellers | one scenario + one comparison image | no emoji bullet lists |
+| X | tutorial, industry take, changelog | thread ≤5 or one post; conclusion first | link in the last reply, not the body |
+| Reddit | tutorial, failure cases, answers | answer first, tool in a comment or absent | self-promo rules differ per sub; read them |
+| LinkedIn | e-commerce sellers | one scenario + one still image | no emoji bullet lists |
+| Blog / own site | long tutorials, the ones you keep linking to | 800–1,500 words + screenshots | does not travel on its own; needs the social post to point at it |
+| TikTok / Shorts | demo, tutorial | 9:16, result in the first 2 s | **opt-in only** (`--video`); never blocks a cycle |
 
 Do not plan Instagram Reels or Facebook groups in cycle one: same asset as
 Shorts, weaker distribution.
