@@ -27,7 +27,7 @@ LOG = HERE.parent / "spend-log.json"
 #   profile         -> pages
 RATES = {
     "get_keyword_metrics": {"per_unit": 0.7, "unit": "keyword", "free_tier": 0},
-    "get_serp_results": {"per_unit": 4.0, "unit": "keyword", "free_tier": 0},
+    "get_serp_results": {"per_unit": 100.0, "unit": "keyword", "free_tier": 0},
     "research_keywords": {"per_unit": 54.0, "unit": "seed", "free_tier": 0},
     "get_backlinks_overview": {"per_unit": 85.0, "unit": "domain", "free_tier": 0},
     "get_backlinks_profile": {"per_unit": 29.0, "unit": "page", "free_tier": 0},
