@@ -30,7 +30,7 @@ RATES = {
     "get_serp_results": {"per_unit": 100.0, "unit": "keyword", "free_tier": 0},
     "research_keywords": {"per_unit": 54.0, "unit": "seed", "free_tier": 0},
     "get_backlinks_overview": {"per_unit": 85.0, "unit": "domain", "free_tier": 0},
-    "get_backlinks_profile": {"per_unit": 29.0, "unit": "page", "free_tier": 0},
+    "get_backlinks_profile": {"per_unit": 345.0, "unit": "page", "free_tier": 0},
 }
 
 FREE = {
